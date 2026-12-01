@@ -1,4 +1,7 @@
-use std::ops::{Add, Mul, Sub};
+use std::{
+    fmt,
+    ops::{Add, Mul, Sub},
+};
 
 /// A 2D vectore, used for positions and sizes on screen.
 #[derive(Debug, PartialEq, Copy, Clone)]
@@ -20,6 +23,17 @@ impl Vec2 {
 
     pub fn length(self) -> f32 {
         self.dot(self).sqrt()
+    }
+
+    /// Returns a vector of length 1 pointing in the same direction.
+    /// Fails for the zero vector, which has no direction.
+    pub fn normalize(self) -> Result<Vec2, String> {
+        let len = self.length();
+        if len == 0.0 {
+            Err(String::from("cannot normalize the zero vector"))
+        } else {
+            Ok(Vec2::new(self.x / len, self.y / len))
+        }
     }
 }
 
@@ -45,4 +59,22 @@ impl Mul<f32> for Vec2 {
     fn mul(self, rhs: f32) -> Self::Output {
         Vec2::new(self.x * rhs, self.y * rhs)
     }
+}
+impl fmt::Display for Vec2 {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(f, "({}, {})", self.x, self.y)
+    }
+}
+
+/// Returns the longest vector of the slice, or `None` if it is empty
+pub fn longest(points: &[Vec2]) -> Option<Vec2> {
+    let mut best: Option<Vec2> = None;
+    for &p in points {
+        match best {
+            Some(b) if b.length() >= p.length() => {}
+            _ => best = Some(p),
+        }
+    }
+
+    best
 }
