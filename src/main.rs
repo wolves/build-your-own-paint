@@ -1,6 +1,6 @@
 mod vec2;
 
-use vec2::{Vec2, longest};
+use vec2::{Vec2, distance, longest};
 
 fn main() {
     let a = Vec2::new(3.0, 4.0);
@@ -12,6 +12,8 @@ fn main() {
     println!("a * b = {}", a * 2.0);
     println!("a . b = {}", a.dot(b));
     println!("|a| = {}", a.length());
+
+    println!("-a = {}", -a);
 
     match a.normalize() {
         Ok(n) => println!("a normalized = {n}"),
@@ -29,4 +31,6 @@ fn main() {
     }
 
     println!("longest of nothing = {:?}", longest(&[]));
+
+    println!("Distance from a to b = {}", distance(a, b));
 }

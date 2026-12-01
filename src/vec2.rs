@@ -1,6 +1,6 @@
 use std::{
     fmt,
-    ops::{Add, Mul, Sub},
+    ops::{Add, Mul, Neg, Sub},
 };
 
 /// A 2D vectore, used for positions and sizes on screen.
@@ -37,6 +37,12 @@ impl Vec2 {
     }
 }
 
+impl Neg for Vec2 {
+    type Output = Vec2;
+    fn neg(self) -> Self::Output {
+        Vec2::new(-self.x, -self.y)
+    }
+}
 impl Add for Vec2 {
     type Output = Vec2;
 
@@ -44,7 +50,6 @@ impl Add for Vec2 {
         Vec2::new(self.x + rhs.x, self.y + rhs.y)
     }
 }
-
 impl Sub for Vec2 {
     type Output = Vec2;
 
@@ -52,7 +57,6 @@ impl Sub for Vec2 {
         Vec2::new(self.x - rhs.x, self.y - rhs.y)
     }
 }
-
 impl Mul<f32> for Vec2 {
     type Output = Vec2;
 
@@ -77,4 +81,8 @@ pub fn longest(points: &[Vec2]) -> Option<Vec2> {
     }
 
     best
+}
+
+pub fn distance(a: Vec2, b: Vec2) -> f32 {
+    (b - a).length()
 }
